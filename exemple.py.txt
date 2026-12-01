@@ -1,0 +1,29 @@
+import random
+
+
+def jeu_nombre_mystere():
+    nombre_secret = random.randint(1, 100)
+    essais = 0
+
+    print("Devinez le nombre secret entre 1 et 100.")
+
+    while True:
+        try:
+            proposition = int(input("Votre proposition : "))
+            essais += 1
+
+            if proposition < nombre_secret:
+                print("C'est plus grand.")
+            elif proposition > nombre_secret:
+                print("C'est plus petit.")
+            else:
+                print(
+                    f"Bravo ! Vous avez trouvé en {essais} essai(s)."
+                )
+                break
+        except ValueError:
+            print("Veuillez entrer un nombre entier valide.")
+
+
+if __name__ == "__main__":
+    jeu_nombre_mystere()
